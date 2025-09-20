@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPL CAFE</title>
+  <style>
+    body { background:#0d0d0d; color:white; font-family:Arial, sans-serif; text-align:center; }
+    h1 { color:#00ff66; }
+    table { margin:20px auto; border-collapse:collapse; width:80%; }
+    th, td { border:1px solid #333; padding:8px; }
+    th { background:#111; }
+    .green { color:#00ff66; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <h1>FPL CAFE</h1>
+  <p>by: gaiore</p>
+  <table>
+    <thead><tr><th>DefCon</th><th>Bonus</th><th>BPS</th><th>اللاعب</th></tr></thead>
+    <tbody id="players"></tbody>
+  </table>
+  <script>
+    async function loadDemo() {
+      const data = [
+        {name:"Gravenberch", bps:40, bonus:3, defcon:8},
+        {name:"Ekitiké", bps:30, bonus:2, defcon:10},
+        {name:"M.Salah", bps:12, bonus:1, defcon:4},
+      ];
+      const tbody = document.getElementById("players");
+      data.forEach(p=>{
+        const tr = document.createElement("tr");
+        const cls = (p.defcon>=10)?"green":"";
+        tr.innerHTML = `<td class="${cls}">${p.defcon}</td><td>${p.bonus}</td><td>${p.bps}</td><td>${p.name}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    loadDemo();
+  </script>
+</body>
+</html>
